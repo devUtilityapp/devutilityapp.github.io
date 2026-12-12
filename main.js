@@ -102,7 +102,7 @@ let heroP = 0;
     camera.position.y = 1.1 - heroP * 1.0;
     camera.position.x = mouse.x * 0.6;
     const wide = innerWidth >= 900;
-    rig.position.x = wide ? 3.9 * (1 - heroP) : 0;
+    rig.position.x = wide ? 4.6 * (1 - heroP) : 0;
     rig.position.y = wide ? -0.2 : 1.3 * (1 - heroP);
     camera.lookAt(0, 0, 0);
     if (!reduce) {

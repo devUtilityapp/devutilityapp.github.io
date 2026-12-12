@@ -50,7 +50,7 @@ img{display:block;max-width:100%}
 .hero-copy{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(90px,14vh,150px);max-width:900px;pointer-events:none}
 .hero-copy a{pointer-events:auto}
 .eyebrow{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 22px;letter-spacing:.04em}
-.display{margin:0;font-weight:600;font-size:clamp(44px,8.2vw,118px);line-height:.98;letter-spacing:-.055em}
+.display{margin:0;font-weight:600;font-size:clamp(40px,6.6vw,100px);line-height:.98;letter-spacing:-.055em}
 .display .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .display .ln>span{display:inline-block;transform:translateY(110%)}
 .sub{margin:26px 0 0;font-size:clamp(15px,1.4vw,18px);line-height:1.6;color:#cfcfcf;max-width:700px}
