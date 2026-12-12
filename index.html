@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김형섭 | 카페24 쇼핑몰 개발, 업무 자동화</title>
+<meta name="description" content="카페24 쇼핑몰 수정과 기능 개발, 구글시트와 AI를 연결한 반복 업무 자동화, 클로드코드 업무 세팅 포트폴리오">
+<meta property="og:title" content="김형섭 | 카페24 쇼핑몰 개발, 업무 자동화">
+<meta property="og:description" content="실제 작업한 쇼핑몰과 직접 만든 업무 자동화 데모">
+<meta property="og:image" content="og.jpg">
+<meta name="theme-color" content="#090909">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
+
+<header class="nav">
+  <a class="brand" href="#top">김형섭<i>.</i></a>
+  <nav class="links">
+    <a href="#do">하는 일</a><a href="#work">실제 작업</a><a href="#demo">데모</a><a href="#how">작업 방식</a>
+  </nav>
+  <a class="pill sm" href="#contact">문의하기</a>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="eyebrow reveal-up">유틸리티앱 대표 · 1인 개발</p>
+    <h1 class="display">
+      <span class="ln"><span>카페24 쇼핑몰과</span></span>
+      <span class="ln"><span>반복 업무 자동화를</span></span>
+      <span class="ln"><span>만드는 개발자</span></span>
+    </h1>
+    <p class="sub reveal-up">쇼핑몰 운영에 필요한 기능 개발과 디자인 수정<br>매일 반복하는 일은 자동으로 돌리고, 돈이 움직이는 실행은 담당자가 결정하도록 만듭니다.</p>
+    <div class="cta reveal-up">
+      <a class="pill" href="#work" data-magnet>실제 작업 보기</a>
+      <a class="pill dark" href="#demo" data-magnet>데모 열어 보기</a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <span class="mono">SCROLL</span>
+    <span class="bar"><i></i></span>
+    <span class="mono">카페24 · 구글시트 · LLM API · Claude Code</span>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>카페24</span><b>✦</b><span>HTML · CSS · JavaScript</span><b>✦</b><span>구글시트</span><b>✦</b><span>Apps Script</span><b>✦</b><span>LLM API</span><b>✦</b><span>Claude Code</span><b>✦</b><span>MCP</span><b>✦</b>
+    <span>카페24</span><b>✦</b><span>HTML · CSS · JavaScript</span><b>✦</b><span>구글시트</span><b>✦</b><span>Apps Script</span><b>✦</b><span>LLM API</span><b>✦</b><span>Claude Code</span><b>✦</b><span>MCP</span><b>✦</b>
+  </div>
+</div>
+
+<section class="do" id="do">
+  <div class="sec-label"><span class="mono">01</span>하는 일</div>
+  <div class="do-list">
+    <article class="do-item">
+      <span class="mono idx">A</span>
+      <h2 class="words">카페24 쇼핑몰 개발</h2>
+      <p>깨진 화면 수정, 운영에 필요한 기능 개발, 디자인 리뉴얼<br>지금 쓰는 스킨 구조를 살려서 작업</p>
+    </article>
+    <article class="do-item">
+      <span class="mono idx">B</span>
+      <h2 class="words">반복 업무 자동화</h2>
+      <p>구글시트, Apps Script, LLM API 연결<br>주문 정리, 발주, 정산처럼 매일 손으로 하던 일을 줄이는 도구</p>
+    </article>
+    <article class="do-item">
+      <span class="mono idx">C</span>
+      <h2 class="words">클로드코드 업무 세팅</h2>
+      <p>업무 지침(CLAUDE.md)과 스킬 파일 작성<br>필요한 서비스를 MCP로 연결</p>
+    </article>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="work-pin">
+    <div class="work-head">
+      <div class="sec-label"><span class="mono">02</span>실제 작업</div>
+      <p class="muted">실제 운영 중인 쇼핑몰 화면</p>
+      <div class="counter mono"><b id="wc">01</b> / 05</div>
+    </div>
+    <div class="track" id="track">
+      <article class="wcard" data-cursor="보기">
+        <a class="frame" href="work-aurora-d.jpg" target="_blank" rel="noopener">
+          <div class="chrome"><i></i><i></i><i></i><span>o-lola.co.kr</span></div>
+          <div class="shot"><img src="work-aurora-d.jpg" alt="오로라렌즈 쇼핑몰 화면" loading="lazy"></div>
+        </a>
+        <div class="info">
+          <div class="row"><span class="tag">실제 작업</span><span class="mono">2022</span></div>
+          <h3>오로라렌즈</h3>
+          <p>렌즈 쇼핑몰 메인 페이지 리뉴얼<br>가까운 매장과 매장별 재고를 보여 주고, 재고 있는 매장에서만 픽업을 고르는 스토어 픽업 기능</p>
+          <a class="link" href="https://o-lola.co.kr" target="_blank" rel="noopener">사이트 방문</a>
+        </div>
+      </article>
+      <article class="wcard" data-cursor="보기">
+        <a class="frame" href="work-neoteria-d.jpg" target="_blank" rel="noopener">
+          <div class="chrome"><i></i><i></i><i></i><span>neoteria.net</span></div>
+          <div class="shot"><img src="work-neoteria-d.jpg" alt="네오테리아 쇼핑몰 화면" loading="lazy"></div>
+        </a>
+        <div class="info">
+          <div class="row"><span class="tag">실제 작업</span><span class="mono">2023</span></div>
+          <h3>네오테리아</h3>
+          <p>안경 브랜드 쇼핑몰<br>기능 제작과 디자인 리뉴얼</p>
+          <a class="link" href="https://neoteria.net" target="_blank" rel="noopener">사이트 방문</a>
+        </div>
+      </article>
+      <article class="wcard" data-cursor="보기">
+        <a class="frame" href="work-skinnypig-d.jpg" target="_blank" rel="noopener">
+          <div class="chrome"><i></i><i></i><i></i><span>skinnypig.xyz</span></div>
+          <div class="shot"><img src="work-skinnypig-d.jpg" alt="스키니피그 쇼핑몰 화면" loading="lazy"></div>
+        </a>
+        <div class="info">
+          <div class="row"><span class="tag">실제 작업</span><span class="mono">2023</span></div>
+          <h3>스키니피그</h3>
+          <p>아이스크림 브랜드 쇼핑몰<br>신상품 컬러에 맞춘 전체 디자인 리뉴얼</p>
+          <a class="link" href="https://skinnypig.xyz" target="_blank" rel="noopener">사이트 방문</a>
+        </div>
+      </article>
+      <article class="wcard" data-cursor="보기">
+        <a class="frame" href="work-vivoir-d.jpg" target="_blank" rel="noopener">
+          <div class="chrome"><i></i><i></i><i></i><span>vivoir.kr</span></div>
+          <div class="shot"><img src="work-vivoir-d.jpg" alt="비브아 자사몰 화면" loading="lazy"></div>
+        </a>
+        <div class="info">
+          <div class="row"><span class="tag">실제 작업</span><span class="mono">2024 ~</span></div>
+          <h3>비브아</h3>
+          <p>홈케어 디바이스 브랜드 자사몰<br>운영 개발 (용역계약)</p>
+          <a class="link" href="https://vivoir.kr" target="_blank" rel="noopener">사이트 방문</a>
+        </div>
+      </article>
+      <article class="wcard" data-cursor="보기">
+        <a class="frame" href="work-wbl-d.jpg" target="_blank" rel="noopener">
+          <div class="chrome"><i></i><i></i><i></i><span>wblbeauty.com</span></div>
+          <div class="shot"><img src="work-wbl-d.jpg" alt="WBL 자사몰 화면" loading="lazy"></div>
+        </a>
+        <div class="info">
+          <div class="row"><span class="tag">실제 작업</span><span class="mono">2024 ~</span></div>
+          <h3>WBL</h3>
+          <p>주얼리 브랜드 자사몰<br>운영 개발 (용역계약)</p>
+          <a class="link" href="https://wblbeauty.com" target="_blank" rel="noopener">사이트 방문</a>
+        </div>
+      </article>
+    </div>
+    <div class="progress"><i id="wp"></i></div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="demo-head">
+    <div class="sec-label"><span class="mono">03</span>데모</div>
+    <p class="muted">직접 만든 예시, 샘플 데이터</p>
+  </div>
+  <div class="dgrid">
+    <a class="dcard spot violet" href="orders.html" data-tilt data-cursor="열기">
+      <div class="dtext">
+        <span class="tag light">웹 데모 · 샘플 데이터</span>
+        <h3>주문·발주 정리</h3>
+        <p>쇼핑몰 주문 목록을 붙여넣으면 공급사별로 나눠서<br>상품·옵션별 발주 수량과 금액을 한 화면에 정리</p>
+      </div>
+      <div class="dshot"><img src="demo-orders.jpg" alt="주문 발주 정리 데모 화면" loading="lazy"></div>
+    </a>
+    <a class="dcard" href="approval.html" data-tilt data-cursor="열기">
+      <div class="dtext">
+        <span class="tag">화면 데모 · 샘플 데이터</span>
+        <h3>AI 실행 승인함</h3>
+        <p>AI가 제안한 발주 메일, 판매중지, 가격 수정을 위험도와 근거와 같이 표시<br>담당자가 승인한 작업만 실행되는 구조</p>
+      </div>
+      <div class="dshot"><img src="demo-approval.jpg" alt="AI 실행 승인함 데모 화면" loading="lazy"></div>
+    </a>
+    <a class="dcard" href="sheet.html" data-tilt data-cursor="보기">
+      <div class="dtext">
+        <span class="tag">구글시트 템플릿 · 화면 예시</span>
+        <h3>카페24 주문·정산·발주 구글시트</h3>
+        <p>주문 엑셀을 붙여넣으면 공급사별 발주 시트, 일별·상품별 정산 자동 계산<br>최근 7일 판매량 기준으로 재고 부족 상품 표시</p>
+      </div>
+      <div class="dshot"><img src="demo-sheet-1.jpg" alt="카페24 주문 정산 구글시트 화면 예시" loading="lazy"></div>
+    </a>
+    <a class="dcard spot sunset" href="claude.html" data-tilt data-cursor="보기">
+      <div class="dtext">
+        <span class="tag light">설정 샘플</span>
+        <h3>클로드코드 업무 세팅</h3>
+        <p>업무 지침을 담은 CLAUDE.md, 업무별 스킬 파일<br>MCP 연결 설정 예시</p>
+      </div>
+      <div class="dshot"><img src="demo-claude.jpg" alt="클로드코드 업무 세팅 샘플 화면" loading="lazy"></div>
+    </a>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="how-left">
+    <div class="sec-label"><span class="mono">04</span>작업 방식</div>
+    <h2 class="display-lg">먼저 확인하고<br>그다음 반영</h2>
+  </div>
+  <ol class="steps">
+    <li><span class="mono">01</span><p>운영 중인 스킨을 복사해서 테스트 스킨에서 먼저 작업</p></li>
+    <li><span class="mono">02</span><p>미리보기 링크로 확인받은 뒤 실제 쇼핑몰에 반영</p></li>
+    <li><span class="mono">03</span><p>관리자 비밀번호 대신 부운영자 계정으로 작업</p></li>
+    <li><span class="mono">04</span><p>발주 메일, 가격 수정처럼 돈이 움직이는 자동화는 담당자 승인 후 실행</p></li>
+    <i class="line" aria-hidden="true"><b></b></i>
+  </ol>
+</section>
+
+<section class="contact" id="contact">
+  <p class="big words">고치고 싶은 쇼핑몰 화면이나 매일 반복하는 업무부터 이야기해 주세요.</p>
+  <div class="cta">
+    <a class="pill" href="https://kmong.com/@%EC%84%AD%ED%98%95" target="_blank" rel="noopener" data-magnet>크몽에서 문의하기</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>김형섭 · 유틸리티앱</span>
+  <span class="muted">데모의 주문, 상품, 금액은 모두 샘플 데이터입니다</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

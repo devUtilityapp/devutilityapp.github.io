@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주문·발주 정리 데모 | 김형섭</title>
+<link rel="stylesheet" href="sub.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">김형섭<span>.</span></a><nav><a href="index.html#demo">데모 목록</a></nav></div></header>
+<div class="wrap">
+  <div class="page-head">
+    <a class="back" href="index.html#demo">데모 목록으로</a>
+    <div class="label" style="margin-top:14px">웹 데모 · 샘플 데이터</div>
+    <h1>주문·발주 정리</h1>
+    <p>주문 목록을 붙여넣고 정리하기를 누르면 공급사별 발주표가 만들어집니다
+아래 데이터는 샘플이라 실제 쇼핑몰 주문 엑셀 컬럼을 그대로 붙여넣어도 같은 방식으로 동작합니다.</p>
+  </div>
+
+  <div class="panel">
+    <div class="label" style="margin-bottom:8px">주문번호, 상품명, 옵션, 수량, 판매가, 매입가, 공급사 (쉼표 또는 탭 구분)</div>
+    <textarea id="src">주문번호,상품명,옵션,수량,판매가,매입가,공급사
+20261211-0001,무선 마사지 쿠션,그레이,1,89000,52000,A리빙
+20261211-0002,실버 볼 귀걸이,14K,2,39000,18000,B주얼리
+20261211-0003,무선 마사지 쿠션,베이지,1,89000,52000,A리빙
+20261211-0004,데일리 링,7호,1,45000,21000,B주얼리
+20261211-0005,세라믹 머그 세트,화이트,3,24000,11000,C키친
+20261211-0006,실버 볼 귀걸이,14K,1,39000,18000,B주얼리
+20261211-0007,무선 마사지 쿠션,그레이,2,89000,52000,A리빙
+20261211-0008,원목 트레이,M,1,32000,15000,C키친
+20261211-0009,데일리 링,9호,2,45000,21000,B주얼리
+20261211-0010,세라믹 머그 세트,블랙,1,24000,11000,C키친
+20261211-0011,목 어깨 찜질팩,기본,1,29000,13000,A리빙
+20261211-0012,원목 트레이,L,2,38000,18000,C키친</textarea>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="run">정리하기</button>
+      <button class="btn ghost" id="reset">샘플로 되돌리기</button>
+    </div>
+  </div>
+
+  <div class="panel" id="out" style="display:none">
+    <div class="stat" id="stat"></div>
+    <div id="sups"></div>
+  </div>
+  <p class="state" style="margin:10px 0 60px">실제 납품 때는 쇼핑몰 주문을 API나 엑셀로 가져오고, 발주서는 공급사 양식에 맞춰 시트나 메일 초안으로 만듭니다. 메일 발송은 담당자 승인 후에만 실행합니다</p>
+</div>
+<script>
+const sample=document.getElementById('src').value;
+const won=n=>n.toLocaleString('ko-KR')+'원';
+function parse(t){
+  const rows=t.trim().split(/\r?\n/).map(l=>l.split(l.includes('\t')?'\t':',').map(s=>s.trim()));
+  const head=rows.shift();const idx=k=>head.findIndex(h=>h.includes(k));
+  const c={name:idx('상품'),opt:idx('옵션'),qty:idx('수량'),price:idx('판매'),cost:idx('매입'),sup:idx('공급')};
+  return rows.filter(r=>r.length>=head.length-1).map(r=>({name:r[c.name],opt:r[c.opt]||'',qty:+r[c.qty]||0,price:+String(r[c.price]).replace(/[^0-9]/g,'')||0,cost:+String(r[c.cost]).replace(/[^0-9]/g,'')||0,sup:r[c.sup]||'미지정'}));
+}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function run(){
+  const items=parse(document.getElementById('src').value);
+  const by={};items.forEach(it=>{(by[it.sup]=by[it.sup]||{});const k=it.name+'||'+it.opt;const g=by[it.sup][k]=by[it.sup][k]||{name:it.name,opt:it.opt,qty:0,sales:0,cost:0};g.qty+=it.qty;g.sales+=it.qty*it.price;g.cost+=it.qty*it.cost;});
+  const sales=items.reduce((a,b)=>a+b.qty*b.price,0),cost=items.reduce((a,b)=>a+b.qty*b.cost,0);
+  document.getElementById('stat').innerHTML=`<div><b>${items.length}건</b><span>주문 줄</span></div><div><b>${Object.keys(by).length}곳</b><span>공급사 발주서</span></div><div><b>${won(sales)}</b><span>판매 금액</span></div><div><b>${won(cost)}</b><span>매입 금액</span></div>`;
+  document.getElementById('sups').innerHTML=Object.entries(by).map(([s,g])=>{const rows=Object.values(g);const tq=rows.reduce((a,b)=>a+b.qty,0),tc=rows.reduce((a,b)=>a+b.cost,0);
+    return `<div class="sup"><h3><span>${esc(s)} 발주서</span><button class="btn sm ghost" data-sup="${esc(s)}">표 복사</button></h3><table><tr><th>상품</th><th>옵션</th><th class="n">수량</th><th class="n">매입 금액</th></tr>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.opt)}</td><td class="n">${r.qty}</td><td class="n">${won(r.cost)}</td></tr>`).join('')}<tr><td><b>합계</b></td><td></td><td class="n"><b>${tq}</b></td><td class="n"><b>${won(tc)}</b></td></tr></table></div>`}).join('');
+  document.getElementById('out').style.display='block';
+  document.querySelectorAll('[data-sup]').forEach(b=>b.onclick=()=>{const g=by[b.dataset.sup];const tsv=['상품\t옵션\t수량\t매입금액',...Object.values(g).map(r=>[r.name,r.opt,r.qty,r.cost].join('\t'))].join('\n');navigator.clipboard.writeText(tsv).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='표 복사',1500)})});
+}
+document.getElementById('run').onclick=run;
+document.getElementById('reset').onclick=()=>{document.getElementById('src').value=sample;run()};
+run();
+</script>
+</body>
+</html>

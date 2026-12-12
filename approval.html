@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 실행 승인함 데모 | 김형섭</title>
+<link rel="stylesheet" href="sub.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">김형섭<span>.</span></a><nav><a href="index.html#demo">데모 목록</a></nav></div></header>
+<div class="wrap">
+  <div class="page-head">
+    <a class="back" href="index.html#demo">데모 목록으로</a>
+    <div class="label" style="margin-top:14px">화면 데모 · 샘플 데이터</div>
+    <h1>AI 실행 승인함</h1>
+    <p>AI는 주문, 재고, 가격 데이터를 보고 할 일을 제안만 합니다
+담당자가 근거를 보고 승인한 작업만 실행되고, 위험도가 높은 작업은 한 번 더 확인합니다.</p>
+  </div>
+
+  <div class="panel">
+    <div class="stat" id="stat"></div>
+    <table id="tbl"><thead><tr><th>제안된 작업</th><th>근거</th><th>위험도</th><th>상태</th><th></th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="panel">
+    <div class="label" style="margin-bottom:8px">실행 기록</div>
+    <div class="log" id="log">아직 실행된 작업이 없습니다</div>
+  </div>
+  <div class="panel" style="margin-bottom:60px">
+    <div class="label" style="margin-bottom:8px">안전장치</div>
+    <table>
+      <tr><td>한도</td><td>한 번에 바꾸는 상품 수와 금액 상한 설정</td></tr>
+      <tr><td>데이터 부족</td><td>판단 근거가 모자라면 제안하지 않고 보류</td></tr>
+      <tr><td>연결 끊김</td><td>쇼핑몰이나 시트 연결이 끊기면 슬랙으로 알림</td></tr>
+      <tr><td>기록</td><td>누가 언제 무엇을 승인했는지 남김</td></tr>
+    </table>
+  </div>
+</div>
+<script>
+const tasks=[
+ {t:'A리빙 발주 메일 3건 발송',why:'오늘 주문 48건, 공급사 양식으로 발주서 생성 완료',r:'low'},
+ {t:'품절 상품 2개 판매중지',why:'재고 0, 최근 3일 입고 예정 없음',r:'mid'},
+ {t:'원목 트레이 L 가격 38,000원에서 35,000원으로 수정',why:'매입가 대비 마진 기준 안, 경쟁가 하락',r:'high'},
+ {t:'답변 안 된 문의 5건 답장 초안 저장',why:'배송 3건, 교환 2건. 초안만 저장하고 발송은 안 함',r:'low'}
+];
+const label={low:'낮음',mid:'보통',high:'높음'};
+const now=()=>new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+let logs=[];
+function render(){
+  const tb=document.querySelector('#tbl tbody');
+  tb.innerHTML=tasks.map((x,i)=>`<tr><td><b>${x.t}</b></td><td>${x.why}</td><td><span class="risk ${x.r}">${label[x.r]}</span></td><td class="state ${x.s==='ok'?'ok':x.s==='hold'?'hold':''}">${x.s==='ok'?'실행됨 (데모)':x.s==='hold'?'보류':'승인 대기'}</td><td style="white-space:nowrap">${x.s?'':`<button class="btn sm blue" data-a="${i}">승인</button> <button class="btn sm ghost" data-h="${i}">보류</button>`}</td></tr>`).join('');
+  const w=tasks.filter(x=>!x.s).length,ok=tasks.filter(x=>x.s==='ok').length,h=tasks.filter(x=>x.s==='hold').length;
+  document.getElementById('stat').innerHTML=`<div><b>${w}건</b><span>승인 대기</span></div><div><b>${ok}건</b><span>실행됨</span></div><div><b>${h}건</b><span>보류</span></div>`;
+  document.getElementById('log').textContent=logs.length?logs.join('\n'):'아직 실행된 작업이 없습니다';
+  tb.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const x=tasks[b.dataset.a];if(x.r==='high'&&!confirm('위험도 높음 작업입니다. 실제로 실행할까요? (데모라 아무것도 바뀌지 않습니다)'))return;x.s='ok';logs.unshift(`${now()}  담당자 승인, 실행: ${x.t}`);render()});
+  tb.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const x=tasks[b.dataset.h];x.s='hold';logs.unshift(`${now()}  보류: ${x.t}`);render()});
+}
+render();
+</script>
+</body>
+</html>
