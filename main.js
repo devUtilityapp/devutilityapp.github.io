@@ -2,6 +2,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isDesktop = () => matchMedia('(min-width: 810px)').matches;
+const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const small = innerWidth < 810;
+const navOffset = () => -(document.querySelector('.nav').offsetHeight + 8);
 const { gsap, ScrollTrigger } = window;
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,7 +18,7 @@ if (!reduce && window.Lenis) {
   document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const id = a.getAttribute('href'); if (id.length < 2) return;
     const el = document.querySelector(id); if (!el) return;
-    e.preventDefault(); lenis.scrollTo(el, { offset: id === '#top' ? 0 : -10 });
+    e.preventDefault(); lenis.scrollTo(el, { offset: id === '#top' ? 0 : (isDesktop() ? -10 : navOffset()) });
   }));
 }
 
@@ -27,7 +30,7 @@ let heroP = 0;
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { canvas.style.display = 'none'; return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
@@ -59,7 +62,7 @@ let heroP = 0;
   });
 
   // chrome blob lit by a GPT-generated studio environment map
-  const blobGeo = new THREE.SphereGeometry(1.15, 160, 120);
+  const blobGeo = small ? new THREE.SphereGeometry(1.15, 72, 54) : new THREE.SphereGeometry(1.15, 160, 120);
   const base = blobGeo.attributes.position.array.slice();
   const blobMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.04 });
   const blob = new THREE.Mesh(blobGeo, blobMat); rig.add(blob);
@@ -72,8 +75,9 @@ let heroP = 0;
   const pl = new THREE.PointLight(0xd44df0, 30, 20); pl.position.set(3, 3, 4); scene.add(pl);
 
   // dust
-  const pts = new Float32Array(900 * 3);
-  for (let i = 0; i < 900; i++) { const r = 6 + Math.random() * 9, a = Math.random() * Math.PI * 2, y = (Math.random() - 0.5) * 10; pts.set([Math.cos(a) * r, y, Math.sin(a) * r], i * 3); }
+  const DUST = small ? 450 : 900;
+  const pts = new Float32Array(DUST * 3);
+  for (let i = 0; i < DUST; i++) { const r = 6 + Math.random() * 9, a = Math.random() * Math.PI * 2, y = (Math.random() - 0.5) * 10; pts.set([Math.cos(a) * r, y, Math.sin(a) * r], i * 3); }
   const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
   const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.025, transparent: true, opacity: 0.5 }));
   scene.add(dust);
@@ -95,7 +99,7 @@ let heroP = 0;
     if (!visible) return;
     const t = clock.getElapsedTime();
     mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
-    spin += reduce ? 0 : 0.0018;
+    spin += reduce ? 0 : (canHover ? 0.0018 : 0.0026);
     ring.rotation.y = spin + heroP * 2.2 + mouse.x * 0.25;
     rig.rotation.x = 0.1 + mouse.y * 0.12 + heroP * 0.25;
     camera.position.z = 11.5 - heroP * 6.2;
@@ -103,7 +107,7 @@ let heroP = 0;
     camera.position.x = mouse.x * 0.6;
     const wide = innerWidth >= 900;
     rig.position.x = wide ? 4.6 * (1 - heroP) : 0;
-    rig.position.y = wide ? -0.2 : 1.3 * (1 - heroP);
+    rig.position.y = wide ? -0.2 : 1.6 * (1 - heroP);
     camera.lookAt(0, 0, 0);
     if (!reduce) {
       for (let i = 0; i < pos.count; i++) {
@@ -182,12 +186,35 @@ mm.add('(min-width: 810px)', () => {
   return () => { cancelAnimationFrame(raf); tween.kill(); cards.forEach((c) => { c.querySelector('.frame').style.transform = ''; c.querySelector('.info').style.opacity = ''; }); };
 });
 mm.add('(max-width: 809px)', () => {
-  cards.forEach((c) => gsap.from(c, { opacity: 0, y: 60, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 88%' } }));
+  const wp = document.getElementById('wp');
+  let ticking = false;
+  const flow = () => {
+    ticking = false;
+    const mid = innerWidth / 2;
+    let best = 0, bestD = 9;
+    cards.forEach((c, i) => {
+      const r = c.getBoundingClientRect();
+      const d = Math.max(-1.2, Math.min(1.2, (r.left + r.width / 2 - mid) / innerWidth));
+      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+      if (!reduce) c.querySelector('.frame').style.transform = `rotateY(${-d * 28}deg) translateZ(${-Math.abs(d) * 90}px)`;
+      c.querySelector('.info').style.opacity = String(1 - Math.min(0.7, Math.abs(d) * 1.4));
+    });
+    const max = track.scrollWidth - track.clientWidth;
+    wp.style.transform = `scaleX(${max > 0 ? Math.max(0.04, track.scrollLeft / max) : 1})`;
+    wc.textContent = String(best + 1).padStart(2, '0');
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(flow); } };
+  track.addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  flow();
+  gsap.from(track, { opacity: 0, x: 80, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: track, start: 'top 88%' } });
+  return () => { track.removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); cards.forEach((c) => { c.querySelector('.frame').style.transform = ''; c.querySelector('.info').style.opacity = ''; }); };
 });
 
 /* ---------- demo: 3D tilt + glare + entrance ---------- */
 document.querySelectorAll('[data-tilt]').forEach((card) => {
   const g = document.createElement('i'); g.className = 'glare'; card.appendChild(g);
+  if (!canHover) return;
   card.addEventListener('pointermove', (e) => {
     if (reduce) return;
     const r = card.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
@@ -196,6 +223,14 @@ document.querySelectorAll('[data-tilt]').forEach((card) => {
   });
   card.addEventListener('pointerleave', () => { card.style.transform = ''; });
 });
+gsap.utils.toArray('.stat').forEach((c, i) => gsap.from(c, {
+  opacity: 0, y: 50, rotateX: 18, duration: 1.2, ease: 'expo.out', delay: (i % 4) * 0.08,
+  scrollTrigger: { trigger: c, start: 'top 92%' },
+}));
+gsap.utils.toArray('.ledger-item').forEach((c) => gsap.from(c.querySelectorAll('.lhead, li, .link'), {
+  opacity: 0, y: 24, duration: 0.9, ease: 'expo.out', stagger: 0.06,
+  scrollTrigger: { trigger: c, start: 'top 85%' },
+}));
 gsap.utils.toArray('.dcard').forEach((c, i) => gsap.from(c, {
   opacity: 0, y: 90, rotateX: 14, duration: 1.3, ease: 'expo.out', delay: (i % 2) * 0.12,
   scrollTrigger: { trigger: c, start: 'top 90%' },
@@ -209,16 +244,33 @@ document.querySelectorAll('.steps li').forEach((li) => ScrollTrigger.create({
 }));
 
 /* ---------- nav active ---------- */
-['do', 'work', 'demo', 'how'].forEach((id) => ScrollTrigger.create({
-  trigger: '#' + id, start: 'top 50%', end: 'bottom 50%',
-  onToggle: (s) => document.querySelector(`.links a[href="#${id}"]`).classList.toggle('on', s.isActive),
-}));
+['career', 'work', 'built', 'demo', 'contact'].forEach((id) => {
+  const a = document.querySelector(`.links a[href="#${id}"]`); if (!a) return;
+  ScrollTrigger.create({
+    trigger: '#' + id, start: 'top 50%', end: 'bottom 50%',
+    onToggle: (s) => {
+      a.classList.toggle('on', s.isActive);
+      if (s.isActive && !isDesktop()) { const nav = a.parentElement; nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); }
+    },
+  });
+});
+
+/* ---------- built: more button on mobile ---------- */
+const bmore = document.getElementById('bmore');
+if (bmore) bmore.addEventListener('click', () => {
+  const grid = document.getElementById('bgrid');
+  const open = grid.classList.toggle('open');
+  bmore.setAttribute('aria-expanded', String(open));
+  bmore.textContent = open ? '접기' : '기능 더 보기';
+  if (!open) (lenis ? lenis.scrollTo('#built', { offset: navOffset() }) : document.getElementById('built').scrollIntoView());
+  ScrollTrigger.refresh();
+});
 
 /* ---------- cursor + magnetic buttons ---------- */
 const cur = document.querySelector('.cursor'); const curLabel = cur.querySelector('span');
 let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
 addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
-(function loop() { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+if (canHover) (function loop() { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
 document.querySelectorAll('[data-cursor]').forEach((el) => {
   el.addEventListener('pointerenter', () => { curLabel.textContent = el.dataset.cursor; cur.classList.add('big'); });
   el.addEventListener('pointerleave', () => cur.classList.remove('big'));

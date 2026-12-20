@@ -18,3 +18,7 @@ Base: Framer DESIGN.md from VoltAgent/awesome-design-md (https://getdesign.md/fr
 ## Assets
 - glow-violet.jpg, glow-sunset.jpg, env-studio.jpg: generated with ChatGPT
 - work-*.jpg: real shop screens. demo-*.jpg: demo screens with sample data
+
+## 2026-12-20 update
+- Content follows the Saramin resume "웹 개발자 김형섭 | 이커머스·업무 자동화 개발": new 02 경력 section (4 stat cards + ledger), RAG and paid-app cards in 만든 기능.
+- Mobile: section links stay visible as a swipeable pill row, hero lines sized to never break mid-word, work coverflow becomes a horizontal swipe with 3D rotation, 만든 기능 shows 4 cards with a "기능 더 보기" button, tilt and custom cursor only on hover devices, lighter 3D blob on small screens.
