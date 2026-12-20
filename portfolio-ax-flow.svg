@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+<title id="title">Slack 요청 → Claude 테스트 → 요청자 승인</title>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.25" fill="#c9d4ee"/></pattern></defs>
+<path fill="#edf1fb" d="M0 0h640v360H0z"/>
+<path fill="url(#grid)" d="M0 0h640v360H0z"/>
+<path d="M33 75V52h23m528 0h23v23M33 285v23h23m528 0h23v-23" fill="none" stroke="#b6c5e5" stroke-width="2"/>
+<path d="M128 144H512" stroke="#9aadde" stroke-width="2"/>
+<path d="m219 135 9 9-9 9m192-18 9 9-9 9" fill="none" stroke="#254fd2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#254fd2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(128 144)"><circle r="47" fill="#e8edff" stroke="#b6c5e5" stroke-width="2"/><path fill="none" d="M-22-15h44v28H0l-12 9v-9h-10z M-12-5h24m-24 8H4"/></g>
+  <g transform="translate(320 144)"><circle r="47" fill="#e8edff" stroke="#b6c5e5" stroke-width="2"/><path fill="none" d="M-11-22h22m-17 0v15l-13 20a5 5 0 0 0 4 8h30a5 5 0 0 0 4-8L6-7v-15M-12 4h24m-16 8h1m11 2h1"/></g>
+  <g transform="translate(512 144)"><circle r="47" fill="#254fd2" stroke="none"/><path fill="none" stroke="#fff" d="M-20 0a20 20 0 1 0 40 0 20 20 0 1 0-40 0zm11 0 6 6L10-7"/></g>
+</g>
+<g fill="#152641" text-anchor="middle" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" font-size="34" font-weight="700">
+  <text x="128" y="242">Slack<tspan x="128" dy="40">요청</tspan></text>
+  <text x="320" y="242">Claude<tspan x="320" dy="40">테스트</tspan></text>
+  <text x="512" y="242">요청자<tspan x="512" dy="40">승인</tspan></text>
+</g>
+</svg>
