@@ -263,3 +263,5 @@ button.pill{border:0;font-family:inherit;cursor:pointer}
   .contact .cta .pill{min-height:48px}
 }
 @media (max-width:360px){.links a{padding:9px 10px}.stats{grid-template-columns:1fr 1fr}}
+.steps li small{display:block;margin-top:8px;color:var(--muted);font-size:15px;line-height:1.6}
+@media (max-width:809px){.display-lg{font-size:clamp(32px,9vw,44px)}.steps li small{font-size:14px}}
