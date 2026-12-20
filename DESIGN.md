@@ -1,9 +1,20 @@
-# Portfolio design
+# DESIGN.md
 
-Sources: [Career Skills / Portfolio Build](https://github.com/techeer-sv/Career-Skills/tree/main/skills/portfolio-build) and [Awesome Design MD / Linear](https://github.com/voltagent/awesome-design-md/tree/main/design-md/linear.app).
+Base: Framer DESIGN.md from VoltAgent/awesome-design-md (https://getdesign.md/framer/design-md), adapted for a Korean portfolio.
 
-Career Skills' evidence-first structure is adapted from a slide deck to a native scrolling website. Three cases cover workflow automation, RAG, and full-stack operation. Evidence is either an existing public screenshot, a labelled original process diagram, or a sourced resume metric. No internal UI or sample metrics passed off as production evidence.
+## Tokens
+- canvas #090909, surface-1 #141414, surface-2 #1c1c1c, hairline #262626, hairline-soft #1a1a1a
+- ink #ffffff, ink-muted #999999, accent-blue #0099ff (links, focus, selection only)
+- gradient spotlight: violet #6a4cf5, magenta #d44df0, orange #ff7a3d, coral #ff5577 (cards only, max 2 per page)
+- radius: card 20px, spotlight card 30px, pill 100px
+- type: Inter + Pretendard Variable, display weight 600, tracking about -0.055em, line-height 0.98
+- buttons: white pill primary, charcoal pill secondary
 
-Linear is a visual reference, not a template. Use restrained single-accent controls, bordered evidence panels, and clear density. Use a light palette suited to Korean text reading: canvas #f8fafc, panel #fff, typography #152641, muted #45546a, hairline #dce3ee, accent #254fd2. Use system Korean fonts rather than a network-blocking webfont. Mobile is one column, with visible section navigation and no gesture-dependent content. Core sections and links do not require JavaScript.
+## Rules
+- Dark only. Hierarchy by ink and ink-muted, surface lift for depth.
+- Gradients are cards, never section backgrounds (hero glow is a GPT-generated asset, blended).
+- Motion: 3D ring of real work screens in the hero (Three.js), pinned horizontal coverflow for work, word-by-word scroll reveal, tilt cards for demos.
 
-Assets: process diagrams are original SVGs based on verified implementations; commerce cards are compressed copies of the already-public portfolio screenshots, not newly captured customer internals.
+## Assets
+- glow-violet.jpg, glow-sunset.jpg, env-studio.jpg: generated with ChatGPT
+- work-*.jpg: real shop screens. demo-*.jpg: demo screens with sample data
