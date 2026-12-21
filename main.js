@@ -223,11 +223,7 @@ document.querySelectorAll('[data-tilt]').forEach((card) => {
   });
   card.addEventListener('pointerleave', () => { card.style.transform = ''; });
 });
-gsap.utils.toArray('.stat').forEach((c, i) => gsap.from(c, {
-  opacity: 0, y: 50, rotateX: 18, duration: 1.2, ease: 'expo.out', delay: (i % 4) * 0.08,
-  scrollTrigger: { trigger: c, start: 'top 92%' },
-}));
-gsap.utils.toArray('.ledger-item').forEach((c) => gsap.from(c.querySelectorAll('.lhead, li, .link'), {
+gsap.utils.toArray('.cgroup').forEach((c) => gsap.from(c.querySelectorAll('.lhead'), {
   opacity: 0, y: 24, duration: 0.9, ease: 'expo.out', stagger: 0.06,
   scrollTrigger: { trigger: c, start: 'top 85%' },
 }));
@@ -244,7 +240,7 @@ document.querySelectorAll('.steps li').forEach((li) => ScrollTrigger.create({
 }));
 
 /* ---------- nav active ---------- */
-['career', 'work', 'built', 'demo', 'contact'].forEach((id) => {
+['career', 'work', 'demo', 'contact'].forEach((id) => {
   const a = document.querySelector(`.links a[href="#${id}"]`); if (!a) return;
   ScrollTrigger.create({
     trigger: '#' + id, start: 'top 50%', end: 'bottom 50%',
@@ -255,15 +251,18 @@ document.querySelectorAll('.steps li').forEach((li) => ScrollTrigger.create({
   });
 });
 
-/* ---------- built: more button on mobile ---------- */
-const bmore = document.getElementById('bmore');
-if (bmore) bmore.addEventListener('click', () => {
-  const grid = document.getElementById('bgrid');
-  const open = grid.classList.toggle('open');
-  bmore.setAttribute('aria-expanded', String(open));
-  bmore.textContent = open ? '접기' : '기능 더 보기';
-  if (!open) (lenis ? lenis.scrollTo('#built', { offset: navOffset() }) : document.getElementById('built').scrollIntoView());
-  ScrollTrigger.refresh();
+/* ---------- career: more buttons per group ---------- */
+document.querySelectorAll('[data-more]').forEach((btn) => {
+  const grid = document.getElementById(btn.dataset.more);
+  const label = btn.textContent;
+  btn.addEventListener('click', () => {
+    const open = grid.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? '접기' : label;
+    const group = btn.closest('.cgroup');
+    if (!open) (lenis ? lenis.scrollTo(group, { offset: navOffset() }) : group.scrollIntoView());
+    ScrollTrigger.refresh();
+  });
 });
 
 /* ---------- cursor + magnetic buttons ---------- */
